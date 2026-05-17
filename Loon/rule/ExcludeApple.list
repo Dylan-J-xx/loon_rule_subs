@@ -1,0 +1,6 @@
+# Loon Rules excluding Apple rules
+
+# Example rule types
+DOMAIN-SUFFIX,google.com,REJECT
+DOMAIN-SUFFIX,apple.com,DIRECT
+DOMAIN-SUFFIX,example.com,REJECT
