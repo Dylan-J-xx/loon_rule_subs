@@ -1,0 +1,7 @@
+# Loon Rules for ChatGPT
+
+# Example rules for ChatGPT related domains
+DOMAIN-SUFFIX,openai.com,DIRECT
+DOMAIN-SUFFIX,chat.openai.com,DIRECT
+DOMAIN-KEYWORD,chatgpt,DIRECT
+# Additional exclusions or directives can be added here.
