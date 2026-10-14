@@ -1,0 +1,12 @@
+# Loon Rules for Grok / Grok Bot
+
+# Grok-related domains and keywords
+DOMAIN-SUFFIX,x.ai,DIRECT
+DOMAIN-SUFFIX,grok.com,DIRECT
+DOMAIN-SUFFIX,grok.x.ai,DIRECT
+DOMAIN-SUFFIX,api.x.ai,DIRECT
+DOMAIN-KEYWORD,grok,DIRECT
+DOMAIN-KEYWORD,grokbot,DIRECT
+DOMAIN-KEYWORD,grok-bot,DIRECT
+
+# Additional exclusions or directives can be added here.
