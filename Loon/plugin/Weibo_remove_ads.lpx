@@ -1,0 +1,25 @@
+#!name=微博去广告
+#!desc=拦截微博广告投放与广告 SDK 请求，尽量保留微博内容、图片和视频服务
+#!tag=去广告
+#!system=iOS,iPadOS
+#!loon_version=3.5.0(975)
+#!date=2026-12-24
+
+[Rule]
+# 微博广告投放与广告数据接口
+DOMAIN,ad.weibo.com,REJECT
+DOMAIN,ads.weibo.com,REJECT
+DOMAIN,boot.biz.weibo.com,REJECT
+DOMAIN,alitui.weibo.com,REJECT
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,wbapp.uve.weibo.com,REJECT
+
+# 微博广告 SDK / 联盟广告服务
+DOMAIN-SUFFIX,ad.weibo.cn,REJECT
+DOMAIN-SUFFIX,ad.sina.com.cn,REJECT
+DOMAIN-SUFFIX,alitui.weibo.com,REJECT
+DOMAIN-SUFFIX,alitui.weibo.cn,REJECT
+
+# 常见广告监测与上报接口
+DOMAIN,logsdk.dm.com,REJECT
+DOMAIN-SUFFIX,ads.sina.com.cn,REJECT
