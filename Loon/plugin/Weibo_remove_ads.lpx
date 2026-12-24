@@ -1,5 +1,5 @@
 #!name=微博去广告
-#!desc=拦截微博专属广告域名及微博国际版信息流广告接口；不拦截新浪通用服务域名
+#!desc=拦截微博广告域名、标准版信息流推广和广告预加载接口；保留新浪通用服务域名
 #!tag=去广告
 #!system=iOS,iPadOS
 #!loon_version=3.5.0(975)
@@ -14,13 +14,17 @@ DOMAIN,alitui.weibo.com,REJECT
 DOMAIN,adstrategy.biz.weibo.com,REJECT
 DOMAIN,wbapp.uve.weibo.com,REJECT
 
-# 微博国际版独立信息流广告接口（该接口仅返回广告列表）
-URL-REGEX,^https?://api\.weibo\.cn/2/ad/weibointl(?:\?.*)?$,REJECT
+# 微博标准版首页“可能感兴趣”推广信息流接口
+URL-REGEX,^https?://api\.weibo\.cn/[0-9]+/statuses/container_positive(?:\?.*)?$,REJECT
+
+# 微博国际版独立信息流广告接口
+URL-REGEX,^https?://api\.weibo\.cn/[0-9]+/ad/weibointl(?:\?.*)?$,REJECT
 
 # 微博广告子域名
 DOMAIN-SUFFIX,ad.weibo.cn,REJECT
 DOMAIN-SUFFIX,alitui.weibo.cn,REJECT
 
-# 微博广告预加载与实时广告接口
-DOMAIN,bootpreload.uve.weibo.com,REJECT
-DOMAIN,bootrealtime.uve.weibo.com,REJECT
+# 广告预加载及广告弹窗请求
+URL-REGEX,^https?://api\.weibo\.cn/[0-9]+/ad/preload(?:\?.*)?$,REJECT
+URL-REGEX,^https?://boot[^/]*weibo\.com/v[0-9]+/ad/(?:preload|realtime)(?:\?.*)?$,REJECT
+URL-REGEX,^https?://(?:preload-click|preload-impression)\.uve\.weibo\.com/(?:interface/wbpullad/wbpullad_click\.php|wbapplua/get_wbpullad_log\.lua)(?:\?.*)?$,REJECT
